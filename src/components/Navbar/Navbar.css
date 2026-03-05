@@ -23,12 +23,17 @@
   text-transform: uppercase; color: var(--warm-grey);
   margin-top: 2px; font-weight: 300;
 }
+.navbar--scrolled .navbar__logo span { color: var(--warm-grey); }
 
 .navbar__links {
   display: flex; gap: 40px; list-style: none; align-items: center;
 }
+
+/* White links on transparent navbar (over hero image) */
 .navbar__links a {
-  color: var(--mid); text-decoration: none;
+  color: #1a0e06;
+  text-shadow: none;
+  text-decoration: none;
   font-size: .72rem; letter-spacing: .18em;
   text-transform: uppercase; font-weight: 400;
   transition: color .3s; position: relative;
@@ -41,10 +46,18 @@
 .navbar__links a:hover { color: var(--rose); }
 .navbar__links a:hover::after { transform: scaleX(1); }
 
+/* Dark links once scrolled */
+.navbar--scrolled .navbar__links a {
+  color: var(--mid);
+  text-shadow: none;
+}
+.navbar--scrolled .navbar__links a:hover { color: var(--rose); }
+
 .navbar__book {
   background: var(--rose) !important;
   color: var(--cream) !important;
   padding: 11px 28px;
+  text-shadow: none !important;
   transition: background .3s !important;
 }
 .navbar__book:hover { background: var(--earth) !important; }
@@ -54,7 +67,8 @@
   display: none; flex-direction: column; gap: 5px;
   background: none; border: none; cursor: pointer; padding: 4px;
 }
-.navbar__ham span { width: 26px; height: 1.5px; background: var(--mid); display: block; transition: all .3s; }
+.navbar__ham span { width: 26px; height: 1.5px; background: #1a0e06; display: block; transition: all .3s; }
+.navbar--scrolled .navbar__ham span { background: var(--mid); }
 .navbar__ham--open span:nth-child(1) { transform: rotate(45deg) translate(4.5px,4.5px); }
 .navbar__ham--open span:nth-child(2) { opacity: 0; }
 .navbar__ham--open span:nth-child(3) { transform: rotate(-45deg) translate(4.5px,-4.5px); }
@@ -70,5 +84,5 @@
     justify-content: center; align-items: center; z-index: 199;
   }
   .navbar__links--open { display: flex; }
-  .navbar__links--open a { font-size: 1rem; }
+  .navbar__links--open a { font-size: 1rem; color: var(--mid) !important; text-shadow: none !important; }
 }

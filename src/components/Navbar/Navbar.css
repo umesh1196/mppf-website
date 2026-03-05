@@ -1,0 +1,74 @@
+.navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 30px 64px;
+  transition: all .5s ease;
+}
+.navbar--scrolled {
+  background: rgba(250,246,240,.97);
+  backdrop-filter: blur(12px);
+  padding: 16px 64px;
+  box-shadow: 0 1px 30px rgba(139,94,74,.08);
+}
+
+.navbar__logo {
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.9rem; color: var(--rose);
+  text-decoration: none; line-height: 1;
+}
+.navbar__logo span {
+  display: block;
+  font-family: 'Jost', sans-serif;
+  font-size: .55rem; letter-spacing: .35em;
+  text-transform: uppercase; color: var(--warm-grey);
+  margin-top: 2px; font-weight: 300;
+}
+
+.navbar__links {
+  display: flex; gap: 40px; list-style: none; align-items: center;
+}
+.navbar__links a {
+  color: var(--mid); text-decoration: none;
+  font-size: .72rem; letter-spacing: .18em;
+  text-transform: uppercase; font-weight: 400;
+  transition: color .3s; position: relative;
+}
+.navbar__links a::after {
+  content: ''; position: absolute; bottom: -3px; left: 0; right: 0;
+  height: 1px; background: var(--rose);
+  transform: scaleX(0); transition: transform .3s;
+}
+.navbar__links a:hover { color: var(--rose); }
+.navbar__links a:hover::after { transform: scaleX(1); }
+
+.navbar__book {
+  background: var(--rose) !important;
+  color: var(--cream) !important;
+  padding: 11px 28px;
+  transition: background .3s !important;
+}
+.navbar__book:hover { background: var(--earth) !important; }
+.navbar__book::after { display: none !important; }
+
+.navbar__ham {
+  display: none; flex-direction: column; gap: 5px;
+  background: none; border: none; cursor: pointer; padding: 4px;
+}
+.navbar__ham span { width: 26px; height: 1.5px; background: var(--mid); display: block; transition: all .3s; }
+.navbar__ham--open span:nth-child(1) { transform: rotate(45deg) translate(4.5px,4.5px); }
+.navbar__ham--open span:nth-child(2) { opacity: 0; }
+.navbar__ham--open span:nth-child(3) { transform: rotate(-45deg) translate(4.5px,-4.5px); }
+
+@media (max-width: 960px) {
+  .navbar { padding: 18px 24px; }
+  .navbar--scrolled { padding: 12px 24px; }
+  .navbar__ham { display: flex; }
+  .navbar__links {
+    display: none; flex-direction: column; gap: 2rem;
+    position: fixed; inset: 0;
+    background: rgba(250,246,240,.98);
+    justify-content: center; align-items: center; z-index: 199;
+  }
+  .navbar__links--open { display: flex; }
+  .navbar__links--open a { font-size: 1rem; }
+}

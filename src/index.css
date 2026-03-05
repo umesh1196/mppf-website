@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+img  { display: block; max-width: 100%; }
+a    { text-decoration: none; }
+ul   { list-style: none; }
+
+:root {
+  --cream:     #faf6f0;
+  --ivory:     #f3ece0;
+  --blush:     #e8c9b4;
+  --blush-dk:  #c9967a;
+  --rose:      #b5705a;
+  --earth:     #8b5e4a;
+  --warm-br:   #6b4a38;
+  --sage:      #8a9b7f;
+  --sand:      #c8b49a;
+  --warm-grey: #a09080;
+  --dark:      #2c1f18;
+  --mid:       #4a3328;
+  --text:      #3d2c24;
+}
+
+body {
+  background: var(--cream);
+  color: var(--text);
+  font-family: 'Jost', sans-serif;
+  overflow-x: hidden;
+  cursor: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom cursor */
+.cur {
+  position: fixed; width: 10px; height: 10px;
+  background: var(--rose); border-radius: 50%;
+  pointer-events: none; z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width .3s, height .3s;
+}
+.cur-ring {
+  position: fixed; width: 38px; height: 38px;
+  border: 1.5px solid var(--blush-dk); border-radius: 50%;
+  pointer-events: none; z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: width .3s, height .3s;
+  opacity: .6;
+}
+.cur--hover { width: 16px !important; height: 16px !important; }
+.cur-ring--hover { width: 54px !important; height: 54px !important; }
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity .9s ease, transform .9s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.rd1 { transition-delay: .12s; }
+.rd2 { transition-delay: .24s; }
+.rd3 { transition-delay: .36s; }
+
+/* Section defaults */
+.sec-tag {
+  font-size: .63rem; letter-spacing: .42em; text-transform: uppercase;
+  color: var(--blush-dk); display: flex; align-items: center; gap: 12px;
+  margin-bottom: 16px;
+}
+.sec-tag::before { content: ''; width: 28px; height: 1px; background: var(--blush-dk); }
+.sec-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.2rem, 3.8vw, 3.6rem);
+  font-weight: 400; line-height: 1.1; color: var(--dark);
+}
+.sec-title em { font-style: italic; color: var(--rose); }
+
+.div-ornament {
+  text-align: center; padding: 8px 0;
+  font-size: .9rem; color: var(--blush);
+  letter-spacing: 16px; opacity: .6;
+}
+
+@keyframes fadeUp { from { opacity:0; transform:translateY(28px); } to { opacity:1; transform:none; } }
+@keyframes fadeIn  { from { opacity:0; } to   { opacity:1; } }
+@keyframes zoomIn  { from { transform:scale(1.08); } to { transform:scale(1); } }
+@keyframes spin    { from { transform:rotate(0deg); } to { transform:rotate(360deg); } }
+@keyframes marquee { from { transform:translateX(0); } to { transform:translateX(-50%); } }

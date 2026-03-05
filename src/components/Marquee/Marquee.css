@@ -1,0 +1,7 @@
+.marquee-strip { background: var(--rose); padding: 14px 0; overflow: hidden; white-space: nowrap; }
+.marquee-track { display: inline-flex; animation: marquee 28s linear infinite; }
+.marquee-item {
+  font-size: .68rem; letter-spacing: .35em; text-transform: uppercase;
+  color: var(--cream); padding: 0 40px; display: flex; align-items: center; gap: 14px;
+}
+.marquee-item::before { content: '♥'; font-size: .55rem; opacity: .7; }

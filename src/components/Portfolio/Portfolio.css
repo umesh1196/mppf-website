@@ -1,0 +1,33 @@
+.portfolio { background: var(--cream); padding: 110px 64px; }
+
+.portfolio__top {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  max-width: 1200px; margin: 0 auto 48px;
+}
+
+.portfolio__masonry {
+  columns: 3; column-gap: 14px;
+  max-width: 1200px; margin: 0 auto;
+}
+
+.g-item { break-inside: avoid; margin-bottom: 14px; overflow: hidden; position: relative; display: block; }
+.g-item img { width: 100%; display: block; transition: transform .7s ease; }
+.g-item:hover img { transform: scale(1.04); }
+
+.g-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(44,31,24,.55) 0%, transparent 60%);
+  opacity: 0; transition: opacity .4s;
+  display: flex; align-items: flex-end; padding: 18px;
+}
+.g-item:hover .g-overlay { opacity: 1; }
+.g-label { font-size: .68rem; letter-spacing: .22em; text-transform: uppercase; color: var(--cream); }
+
+@media (max-width: 960px) {
+  .portfolio { padding: 72px 24px; }
+  .portfolio__masonry { columns: 2; }
+  .portfolio__top { flex-direction: column; gap: 16px; align-items: flex-start; }
+}
+@media (max-width: 480px) {
+  .portfolio__masonry { columns: 1; }
+}

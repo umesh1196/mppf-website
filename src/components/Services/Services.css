@@ -1,0 +1,52 @@
+.services { background: var(--dark); padding: 110px 64px; }
+
+.services__head { max-width: 1200px; margin: 0 auto; }
+.services .sec-tag { color: var(--blush); }
+.services .sec-tag::before { background: var(--blush); }
+
+.services__lead {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem; color: var(--sand);
+  line-height: 1.8; max-width: 520px;
+  margin: 16px 0 56px;
+}
+
+.services__grid {
+  display: grid; grid-template-columns: repeat(3,1fr);
+  gap: 2px; max-width: 1200px; margin: 0 auto;
+}
+
+.srv-card {
+  background: #3a2820; padding: 52px 40px;
+  position: relative; overflow: hidden; transition: background .4s;
+}
+.srv-card::after {
+  content: ''; position: absolute; top: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(to right, var(--blush-dk), var(--blush));
+  transform: scaleX(0); transform-origin: left; transition: transform .5s ease;
+}
+.srv-card:hover { background: #44302a; }
+.srv-card:hover::after { transform: scaleX(1); }
+
+.srv-icon { font-size: 2.2rem; margin-bottom: 20px; display: block; }
+.srv-name { font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; color: var(--cream); font-weight: 400; margin-bottom: 14px; }
+.srv-desc { font-size: .82rem; color: var(--sand); line-height: 1.85; margin-bottom: 28px; }
+
+.srv-list { list-style: none; }
+.srv-list li {
+  font-size: .76rem; color: var(--blush); padding: 9px 0;
+  border-bottom: 1px solid rgba(255,255,255,.05);
+  display: flex; align-items: center; gap: 10px; letter-spacing: .05em;
+}
+.srv-list li::before { content: '✦'; font-size: .55rem; color: var(--blush-dk); flex-shrink: 0; }
+
+.srv-price { margin-top: 28px; padding-top: 20px; border-top: 1px solid rgba(201,150,122,.2); }
+.srv-price-label { font-size: .6rem; letter-spacing: .3em; text-transform: uppercase; color: var(--warm-grey); display: block; margin-bottom: 4px; }
+.srv-price-val { font-family: 'Cormorant Garamond', serif; font-size: 1.9rem; color: var(--blush-dk); font-weight: 400; }
+.srv-price-note { font-size: .65rem; color: var(--warm-grey); margin-left: 6px; }
+
+@media (max-width: 960px) {
+  .services { padding: 72px 24px; }
+  .services__grid { grid-template-columns: 1fr; }
+}

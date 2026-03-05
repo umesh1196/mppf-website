@@ -22,7 +22,7 @@ export default function Hero() {
 
       <div className="hero__right">
         <img
-          src="https://images.pexels.com/photos/3014856/pexels-photo-3014856.jpeg?auto=compress&cs=tinysrgb&w=1200"
+          src="/hero.jpg"
           alt="Indian wedding photography by Makrand Parab"
         />
         <div className="hero__badge">

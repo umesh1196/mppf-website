@@ -32,7 +32,7 @@
   margin-bottom: 28px;
   opacity: 0; animation: fadeUp .9s .7s forwards;
 }
-.hero__h1 em { font-style: italic; color: var(--rose); display: block; }
+.hero__h1 em { font-style: italic; color: var(--rose); }
 
 .hero__desc {
   font-size: .88rem; line-height: 1.9; color: var(--warm-grey);

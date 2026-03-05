@@ -14,13 +14,13 @@ export default function About() {
         <div className="about__imgs reveal">
           <img
             className="about__img-main"
-            src="https://images.pexels.com/photos/19733687/pexels-photo-19733687.jpeg?auto=compress&cs=tinysrgb&w=800"
+            src="/gallery/MPPF-262.jpg"
             alt="Indian wedding couple"
             loading="lazy"
           />
           <img
             className="about__img-accent"
-            src="https://images.pexels.com/photos/3014856/pexels-photo-3014856.jpeg?auto=compress&cs=tinysrgb&w=600"
+            src="/gallery/MPPF-48.jpg"
             alt="Wedding moment"
             loading="lazy"
           />
